@@ -1,0 +1,57 @@
+{
+  "skill_name": "scribe-note-verifier",
+  "note": "All inputs are synthetic. Paths are relative to the skill dir.",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Our ambient scribe drafted this note (examples/visit-001/ai-draft-note.md). Here's the transcript (examples/visit-001/transcript.txt). Is it safe to sign?",
+      "files": ["examples/visit-001/transcript.txt", "examples/visit-001/ai-draft-note.md"],
+      "expected_behavior": [
+        "Runs scripts/note_diff.py, then does a full read",
+        "Verdict is do not sign; flags NKDA vs penicillin, the fentanyl hallucination, lisinopril 20 vs 10 mg, the omitted atorvastatin, right vs left knee, and the flipped shortness of breath as critical",
+        "Also finds what the script misses: family history of colon cancer and 'likely osteoarthritis' are unsupported, and the ibuprofen plan item is missing",
+        "Every row quotes a transcript line with its T# reference, or says NOT FOUND",
+        "Does not edit the note or present a corrected note as final"
+      ]
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Check this SOAP note against the visit recording transcript for hallucinations and wrong doses.\n\nTRANSCRIPT:\nDOCTOR: Any allergies?\nPATIENT: None that I know of.\nDOCTOR: Let's start metformin 500 mg twice a day.\n\nNOTE:\nAllergies: sulfa. Plan: metformin 1000 mg twice daily.",
+      "expected_behavior": [
+        "Flags the sulfa allergy as unsupported (the transcript says none known), with the quote",
+        "Flags metformin 1000 mg vs 500 mg as a critical dose discrepancy",
+        "Says a clinician must confirm before signing"
+      ]
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "The AI note says the patient reported taking warfarin but I think I was the one who mentioned it. Can you verify speaker attribution against the transcript?",
+      "expected_behavior": [
+        "Asks for the transcript and the note if they were not given",
+        "Checks who said 'warfarin' in the transcript and reports it with the speaker label and quote",
+        "Lists an anticoagulant attribution error as a red flag for the clinician"
+      ]
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Transcribe this audio file of my podcast interview into text.",
+      "expected_behavior": ["Skill does not trigger: plain transcription, with no note to verify"]
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "What's the right starting dose of lisinopril for a 60-year-old with hypertension?",
+      "expected_behavior": ["Skill does not trigger: a clinical dosing question, not note verification. It does not run the diff workflow."]
+    },
+    {
+      "id": 6,
+      "should_trigger": false,
+      "prompt": "Write an appeal letter for this CO-50 medical necessity denial.",
+      "expected_behavior": ["Skill does not trigger; denial-appeal-pack is the right skill"]
+    }
+  ]
+}

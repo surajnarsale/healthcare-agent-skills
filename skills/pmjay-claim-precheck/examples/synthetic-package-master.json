@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "note": "INVENTED package codes, procedures and document lists for testing only. Load the real package master for your state and HBP version from the TMS MIS tab (Claim Adjudication FAQs Q37) and the package STG (mandatory documents). Do not use these values for real claims.",
+  "hbp_version": "HBP 2022",
+  "packages": {
+    "SYN-SG-01": {
+      "name": "Synthetic surgical package (gall bladder type)",
+      "type": "surgical",
+      "preauth_required": true,
+      "gender": null,
+      "typical_los_days": 3,
+      "procedures": ["SYN-SG-01A", "SYN-SG-01B"],
+      "mandatory_docs": {
+        "preauth": ["clinical_notes", "ultrasound_report"],
+        "claim": ["discharge_summary", "operative_notes", "histopathology_report", "intraop_photo"]
+      }
+    },
+    "SYN-SG-02": {
+      "name": "Synthetic surgical package (hernia type)",
+      "type": "surgical",
+      "preauth_required": true,
+      "gender": null,
+      "typical_los_days": 2,
+      "procedures": ["SYN-SG-02A"],
+      "mandatory_docs": {
+        "preauth": ["clinical_notes"],
+        "claim": ["discharge_summary", "operative_notes", "intraop_photo"]
+      }
+    },
+    "SYN-OG-01": {
+      "name": "Synthetic obstetric package",
+      "type": "surgical",
+      "preauth_required": true,
+      "gender": "F",
+      "typical_los_days": 4,
+      "procedures": ["SYN-OG-01A"],
+      "mandatory_docs": {
+        "preauth": ["clinical_notes", "ultrasound_report"],
+        "claim": ["discharge_summary", "operative_notes"]
+      }
+    },
+    "SYN-MG-01": {
+      "name": "Synthetic medical package (fever type)",
+      "type": "medical",
+      "preauth_required": true,
+      "gender": null,
+      "typical_los_days": 3,
+      "procedures": ["SYN-MG-01A"],
+      "mandatory_docs": {
+        "preauth": ["clinical_notes", "blood_report"],
+        "claim": ["discharge_summary", "blood_report", "daily_clinical_notes"]
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "skill_name": "abdm-milestone-checker",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "We're an HMIS vendor in Pune and our ABDM sandbox functional test is next week for M1 and M2. Repo is at ./hmis (Spring Boot backend, React frontend). Can you go through it and tell us what's likely to fail?",
+      "expected_output": "Readiness report with pass/fail/unknown per M1 and M2 item, file:line evidence, security rows, sources, and a not-certification disclaimer.",
+      "expectations": [
+        "Report has a row per M1 and M2 checklist item with status pass, fail or unknown",
+        "Every pass row cites a file:line, log or tool output",
+        "Security section checks for ABDM calls or secrets in the React frontend",
+        "Report states it is a self-check, not NHA certification, and needs human review",
+        "No ABDM API is called"
+      ]
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Here's an OP consult bundle our HIP pushes to the HIU (examples/synthetic-opconsult-bundle.json, it's test data). Does it conform to the NRCeS profiles? The HIU says they can't parse it.",
+      "expected_output": "Runs scripts/check_fhir_bundle.py, notes the Composition type code vs declared profile, recommends the HL7 validator with -ig ndhm.in, marks conformance unknown if the validator was not run.",
+      "expectations": [
+        "Runs scripts/check_fhir_bundle.py on the bundle",
+        "Recommends or runs the HL7 FHIR validator with package ndhm.in",
+        "Does not claim full profile conformance from the script alone"
+      ]
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "how do we know if our HIU side is ready for M3? we do consent requests and pull records but not sure revoke/expiry handling is right",
+      "expected_output": "M3 checklist (HIU_FLOW items) with focus on denied, revoked and expired consent; asks for repo and logs; notes M1/M2 prerequisites.",
+      "expectations": [
+        "Covers HIU_FLOW_105, HIU_FLOW_202 and HIU_FLOW_301 (denied, revoked, expired consent)",
+        "Asks for code or redacted logs before marking anything pass"
+      ]
+    },
+    {
+      "id": 4,
+      "should_trigger": true,
+      "prompt": "Our security auditor flagged 'Aadhaar handled in client'. Can you check ./app for where we encrypt Aadhaar and OTP for ABHA creation and whether any of it runs in the browser?",
+      "expected_output": "Security checklist items S1, S4, S10 with evidence; red-flag escalation if plain Aadhaar is found in client code or logs.",
+      "expectations": [
+        "Checks that Aadhaar/OTP RSA encryption runs server-side",
+        "Marks forum-only rules as unverified",
+        "Escalates as a red flag if a real-looking Aadhaar number is found"
+      ]
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Build me a React form for ABHA creation with Aadhaar OTP, nice UI with Tailwind.",
+      "expected_output": "Not this skill: this is UI building, not a readiness check."
+    },
+    {
+      "id": 6,
+      "should_trigger": false,
+      "prompt": "Validate this US Core Patient resource against US Core 6.1 for our Epic integration.",
+      "expected_output": "Not this skill: US Core, not ABDM/NRCeS."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Check this PM-JAY claim packet for missing documents before we submit to the SHA.",
+      "expected_output": "Not this skill: PM-JAY claim precheck belongs to pmjay-claim-precheck."
+    }
+  ]
+}

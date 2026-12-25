@@ -1,0 +1,8 @@
+{"ts":"2026-12-01T09:00:01Z","level":"INFO","route":"/triage","msg":"triage request patient={'full_name': 'Asha Synthetic', 'mrn': 'SYN-000123', 'dob': '1990-01-01', 'aadhaar': '2345 6789 0124'} message=fever for 3 days"}
+{"ts":"2026-12-01T09:00:02Z","level":"INFO","route":"/triage","msg":"llm prompt sent","prompt":"Patient Asha Synthetic (MRN SYN-000123) says: fever for 3 days"}
+{"ts":"2026-12-01T09:05:10Z","level":"INFO","route":"/abdm/link","msg":"linked ABHA 12-3456-7890-1234 to phr test.patient@sbx"}
+{"ts":"2026-12-01T09:07:44Z","level":"INFO","route":"/billing","msg":"invoice created","pan":"PAN ABCPE1234F","uhid":"UHID: PNQ2026000042"}
+{"ts":"2026-12-01T09:10:00Z","level":"INFO","route":"/rx","msg":"refill routed","prescriber_npi":"npi=1234567893"}
+{"ts":"2026-12-01T09:11:00Z","level":"INFO","route":"/rx","msg":"rejected malformed npi=1234567890 and aadhaar 2345 6789 0123 (checksum fails, should not be flagged)"}
+{"ts":"2026-12-01T09:12:30Z","level":"ERROR","route":"/triage","msg":"timeout calling model","user_email":"test.patient@example.com"}
+{"ts":"2026-12-01T09:13:00Z","level":"INFO","route":"/health","msg":"order 12345678901234 shipped (bare 14 digits without ABHA context, should not be flagged)"}

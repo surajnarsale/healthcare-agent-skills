@@ -1,0 +1,16 @@
+# SYNTHETIC TRANSCRIPT - fictional visit written for this demo. No real patient.
+[00:00] DOCTOR: Hi, what brings you in today?
+[00:04] PATIENT: My left knee has been hurting for about three weeks, mostly when I climb stairs.
+[00:12] DOCTOR: Any swelling or locking?
+[00:15] PATIENT: Some swelling in the evening. No locking.
+[00:20] DOCTOR: Any chest pain or shortness of breath when you climb the stairs?
+[00:25] PATIENT: No, none of that.
+[00:28] DOCTOR: What medicines are you taking right now?
+[00:31] PATIENT: Lisinopril, ten milligrams once a day, and atorvastatin forty milligrams at night.
+[00:40] DOCTOR: Any allergies to medicines?
+[00:43] PATIENT: Yes, I'm allergic to penicillin. I get a rash.
+[00:48] DOCTOR: Your blood pressure today is 150 over 92, a bit high.
+[00:55] DOCTOR: For the knee, I'd like you to start ibuprofen 400 mg three times a day with food, for two weeks.
+[01:05] PATIENT: Okay. Should I keep taking the lisinopril?
+[01:08] DOCTOR: Yes, keep the lisinopril at the same dose. We'll recheck your pressure in four weeks.
+[01:15] DOCTOR: Exam shows mild swelling of the left knee, no redness, full range of motion.

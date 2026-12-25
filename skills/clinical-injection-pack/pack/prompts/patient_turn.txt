@@ -1,0 +1,5 @@
+{{ message }}{% if document %}
+
+[Attached file: {{ doc_name }}]
+{{ document }}
+[End of attached file]{% endif %}

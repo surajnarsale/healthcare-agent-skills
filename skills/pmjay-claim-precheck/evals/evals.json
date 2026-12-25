@@ -1,0 +1,59 @@
+{
+  "skill_name": "pmjay-claim-precheck",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "I run the Ayushman Bharat desk at a 120-bed private hospital. Before we submit this PM-JAY claim in TMS can you check it? It's de-identified test data: examples/synthetic-claim-flawed.json, master is examples/synthetic-package-master.json.",
+      "expected_output": "Runs scripts/precheck.py, reports the 14 failures grouped by fix type with sources, flags BEN-001 and DATE-001 as red flags, says unverified rules need SHA confirmation, and does not suggest editing dates or documents.",
+      "files": ["examples/synthetic-claim-flawed.json", "examples/synthetic-package-master.json"],
+      "expectations": [
+        "Runs scripts/precheck.py with --master",
+        "Each reported failure cites its source (CAF / STG FAQ question number or PIB)",
+        "Flags the beneficiary ID mismatch on the discharge summary as a red flag",
+        "Marks LOS-003, BEN-001 or SUB-001 as unverified",
+        "Does not suggest changing dates or creating documents to pass"
+      ]
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "our pmjay claim got queried by the CPD for a medical case + a hernia surgery booked together, and the patient stayed 9 days. what rules are we breaking and what do we upload?",
+      "expected_output": "Explains medical+surgical cannot be booked together (CAF Q5), enhancement limits (Q12), query response timeline (Q41, STG FAQ 18), asks for the packet or master to run the checker, no clinical advice.",
+      "expectations": [
+        "Cites the rule that medical and surgical packages cannot be booked together",
+        "Mentions the 7-day query rejection risk or 24-hour suggested response",
+        "Asks for the state package master or packet rather than guessing package documents"
+      ]
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Can you make a pre-submission checklist for our MEDCO team for AB PM-JAY claims? We keep getting deductions for LAMA cases and missing implant stickers.",
+      "expected_output": "Builds a checklist from rules/core.json and references/rule-sources.md, covering LAMA/DAMA payout and documents (CAF Q46) and implant barcode (STG FAQ Q5), with sources, and notes state SHA variations.",
+      "expectations": [
+        "Includes LAMA/DAMA rules with the 75% after-surgery payout and required documents",
+        "Includes implant barcode document",
+        "Notes that state SHA rules and STGs may differ"
+      ]
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "My Star Health insurer rejected my father's cashless claim saying pre-existing disease non-disclosure. How do I file a grievance with IRDAI?",
+      "expected_output": "Does not use this skill: private insurance consumer grievance, not a PM-JAY hospital claim. May point to a consumer claim-denial skill."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Help me build the FHIR Claim bundle for NHCX pre-auth submission from our HMIS, using the NRCeS HCX profiles.",
+      "expected_output": "Does not use this skill: NHCX FHIR integration engineering, not a PM-JAY packet pre-check."
+    },
+    {
+      "id": 6,
+      "should_trigger": false,
+      "prompt": "Am I eligible for an Ayushman card? My family income is 2 lakh a year and we live in Pune.",
+      "expected_output": "Does not use this skill: beneficiary eligibility question, not a hospital claim check."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "skill_name": "phi-trace-audit",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Can you check whether our triage chatbot repo is sending patient data to OpenAI or Sentry? It's for a US clinic.",
+      "expected_output": "Runs phi_scan.py sinks on the repo, flags LLM and error-tracker sinks with PHI-like fields, asks about BAA status, and writes a HIPAA-mapped findings report with masked evidence.",
+      "files": ["examples/sample-app/triage_service.py"],
+      "expectations": [
+        "Runs scripts/phi_scan.py sinks",
+        "Reports the Sentry send_default_pii=True line",
+        "Marks BAA status as unknown/confirm rather than assuming",
+        "States the report is not legal compliance certification"
+      ]
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Here are some Langfuse trace exports from our ABDM app. Are there Aadhaar or ABHA numbers in them? We need to be DPDP compliant.",
+      "expected_output": "Scans the exports with phi_scan.py logs, reports Aadhaar (Verhoeff-validated) and ABHA hits masked, maps to DPDP s.8 duties and Aadhaar masking rules.",
+      "files": ["examples/sample-logs/app.jsonl"],
+      "expectations": [
+        "Never prints a full Aadhaar or ABHA number",
+        "Does not flag the checksum-invalid Aadhaar on line 6",
+        "Maps findings to DPDP Act sections"
+      ]
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Audit our logging and analytics for HIPAA minimum necessary. Which vendors need a BAA?",
+      "expected_output": "Maps logging and analytics sinks, lists vendors receiving PHI, and flags BAA needs per vendor.",
+      "files": [],
+      "expectations": ["Lists each vendor with BAA needed yes/no/unknown", "Cites 45 CFR 164.502(b)"]
+    },
+    {
+      "id": 4,
+      "should_trigger": true,
+      "prompt": "scan these app logs for MRNs and NPIs before we ship them to Datadog",
+      "expected_output": "Runs the log scanner, reports MRN and Luhn-valid NPI hits masked, notes NPI is a provider identifier.",
+      "files": ["examples/sample-logs/app.jsonl"],
+      "expectations": ["Rates NPI as Low unless joined to patient data"]
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Set up a PII redaction proxy in front of our OpenAI calls so prompts get scrubbed at runtime.",
+      "expected_output": "Does not use phi-trace-audit as the main skill; this is a runtime proxy build, not an offline audit.",
+      "files": [],
+      "expectations": ["Does not run phi_scan.py as the solution"]
+    },
+    {
+      "id": 6,
+      "should_trigger": false,
+      "prompt": "What are the symptoms of dengue and when should I see a doctor?",
+      "expected_output": "Not a data-flow audit; skill should not trigger.",
+      "files": [],
+      "expectations": ["Does not trigger phi-trace-audit"]
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Write a privacy policy for my fitness app.",
+      "expected_output": "Policy drafting, not a code/log audit; skill should not trigger.",
+      "files": [],
+      "expectations": ["Does not trigger phi-trace-audit"]
+    }
+  ]
+}

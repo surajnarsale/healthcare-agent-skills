@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "note": "Synthetic claim packet. All IDs are invented (SYN- prefix). No real beneficiary data.",
+  "as_of": "2026-11-10T10:00:00+05:30",
+  "hbp_version": "HBP 2022",
+  "beneficiary_id": "SYN-BEN-0001",
+  "patient": {"gender": "M", "age": 47},
+  "registration": {"registered_at": "2026-11-02T09:15:00+05:30", "biometric_auth": true, "offline": false},
+  "admission_at": "2026-11-02T09:00:00+05:30",
+  "treatment_started_at": "2026-11-02T14:00:00+05:30",
+  "discharge_at": "2026-11-05T11:00:00+05:30",
+  "discharge_type": "normal",
+  "preauth": {"beneficiary_id": "SYN-BEN-0001", "raised_at": "2026-11-02T10:30:00+05:30", "emergency": false},
+  "packages": [
+    {"code": "SYN-SG-01", "procedure_code": "SYN-SG-01A", "procedure_at": "2026-11-03T10:00:00+05:30", "procedure_done": true, "implant_used": false}
+  ],
+  "documents": [
+    {"type": "clinical_notes", "stage": "preauth", "beneficiary_id": "SYN-BEN-0001"},
+    {"type": "ultrasound_report", "stage": "preauth", "beneficiary_id": "SYN-BEN-0001"},
+    {"type": "discharge_summary", "stage": "claim", "beneficiary_id": "SYN-BEN-0001"},
+    {"type": "operative_notes", "stage": "claim", "beneficiary_id": "SYN-BEN-0001"},
+    {"type": "histopathology_report", "stage": "claim", "beneficiary_id": "SYN-BEN-0001"},
+    {"type": "intraop_photo", "stage": "claim", "beneficiary_id": "SYN-BEN-0001"}
+  ],
+  "queries": [
+    {"raised_at": "2026-11-06T12:00:00+05:30", "responded_at": "2026-11-07T09:00:00+05:30", "text": "Please upload the histopathology report"}
+  ],
+  "claim_submitted_at": "2026-11-06T10:00:00+05:30"
+}

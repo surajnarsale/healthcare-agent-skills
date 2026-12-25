@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "note": "Synthetic claim packet with deliberate errors for the demo. All IDs invented.",
+  "as_of": "2026-11-20T10:00:00+05:30",
+  "hbp_version": "HBP 2.0",
+  "beneficiary_id": "SYN-BEN-0002",
+  "patient": {"gender": "M", "age": 52},
+  "registration": {"registered_at": "2026-11-09T10:00:00+05:30", "biometric_auth": false, "offline": false},
+  "admission_at": "2026-11-02T09:00:00+05:30",
+  "treatment_started_at": "2026-11-02T11:00:00+05:30",
+  "discharge_at": "2026-11-10T11:00:00+05:30",
+  "discharge_type": "normal",
+  "preauth": {"beneficiary_id": "SYN-BEN-0002", "raised_at": "2026-11-02T15:00:00+05:30", "emergency": false, "approved_days": 1, "enhancements": [{"days": 7}]},
+  "packages": [
+    {"code": "SYN-MG-01", "procedure_code": "SYN-MG-01A", "procedure_done": true},
+    {"code": "SYN-SG-02", "procedure_code": "SYN-SG-01A", "procedure_at": "2026-11-11T10:00:00+05:30", "procedure_done": true, "implant_used": true}
+  ],
+  "documents": [
+    {"type": "clinical_notes", "stage": "preauth", "beneficiary_id": "SYN-BEN-0002"},
+    {"type": "discharge_summary", "stage": "claim", "beneficiary_id": "SYN-BEN-0020"},
+    {"type": "operative_notes", "stage": "claim", "beneficiary_id": "SYN-BEN-0002"}
+  ],
+  "queries": [
+    {"raised_at": "2026-11-11T12:00:00+05:30", "text": "Upload daily clinical notes"}
+  ],
+  "claim_submitted_at": "2026-11-11T10:00:00+05:30"
+}

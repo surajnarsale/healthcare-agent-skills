@@ -1,0 +1,6 @@
+claim_id,payer,payer_type,level,notice_date,receipt_date,carc,rarc,denied_amount
+SYN-1001,Example Health Plan (fictional),erisa-group-health,internal-appeal,2026-11-02,2026-11-06,CO-50,N130,1250.00
+SYN-1002,Medicare FFS (synthetic claim),medicare-ffs,redetermination,2026-08-20,,CO-50,N115,480.00
+SYN-1003,Medicare FFS (synthetic claim),medicare-ffs,redetermination,2026-10-01,,CO-16,MA130,210.00
+SYN-1004,Sample Commercial PPO (fictional),commercial-contracted,first-level,2026-12-01,,CO-197,,900.00
+SYN-1005,Demo Medicaid MCO (fictional),medicaid-managed-care,plan-appeal,2026-10-10,,CO-97,M80,150.00

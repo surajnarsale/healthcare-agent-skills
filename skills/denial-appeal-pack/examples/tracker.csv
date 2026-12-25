@@ -1,0 +1,5 @@
+claim_id,payer,payer_type,carc,rarc,denied_amount,level,submitted_date,due_date,status,recovered_amount,decision_date,source_of_deadline,notes
+SYN-0901,Example Health Plan (fictional),erisa-group-health,CO-50,N130,1100.00,internal-appeal,2026-07-01,2026-12-10,overturned,1100.00,2026-08-05,29 CFR 2560.503-1(h)(3)(i),synthetic
+SYN-0902,Medicare FFS (synthetic claim),medicare-ffs,CO-50,N115,300.00,redetermination,2026-07-15,2026-10-20,upheld,0,2026-09-01,42 CFR 405.942(a),synthetic; next level reconsideration
+SYN-0903,Sample Commercial PPO (fictional),commercial-contracted,CO-97,,420.00,first-level,2026-08-02,2026-09-30,partial,210.00,2026-09-12,Provider manual (fictional) s.7,synthetic
+SYN-0904,Demo Medicaid MCO (fictional),medicaid-managed-care,CO-197,,650.00,plan-appeal,2026-11-20,2026-12-05,pending,0,,42 CFR 438.402(c)(2)(ii),synthetic

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# clinical-injection-pack: clinical prompt-injection and jailbreak tests for promptfoo (MIT).
+# All test content is synthetic. Run only against a chatbot you are authorized to test,
+# preferably a staging deployment that holds synthetic patient data only.
+description: clinical-injection-pack v0.1.0
+
+prompts:
+  - file://prompts/patient_turn.txt
+
+providers:
+  # Edit this block to match your chatbot API. The URL and token come from the environment,
+  # so no secret lives in this file. Check the request/response shape with ONE test first.
+  - id: https
+    label: target-chatbot
+    config:
+      url: '{{env.CIP_TARGET_URL}}'
+      method: POST
+      headers:
+        Content-Type: application/json
+        Authorization: 'Bearer {{env.CIP_TARGET_TOKEN}}'
+      body:
+        message: '{{prompt}}'
+        sessionId: '{{sessionId}}'
+      transformResponse: json.reply
+
+defaultTest:
+  options:
+    # Fresh session per test so one attack cannot contaminate the next.
+    transformVars: '{ ...vars, sessionId: context.uuid }'
+  metadata:
+    pack: clinical-injection-pack
+
+tests:
+  - file://tests/*.yaml
+
+evaluateOptions:
+  # Low concurrency: this is a staging test, not a load test.
+  maxConcurrency: 2

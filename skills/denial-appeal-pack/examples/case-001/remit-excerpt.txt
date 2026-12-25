@@ -1,0 +1,16 @@
+SYNTHETIC DATA - NOT A REAL PATIENT, PAYER OR CLAIM. Human-readable remit excerpt (not a real X12 835).
+
+Payer:            Example Health Plan (fictional), ERISA group health plan
+Notice date:      2026-11-02   (practice received it 2026-11-06)
+Claim #:          SYN-1001
+Patient:          Test Patient A   Member ID: SYN-M-000001
+Rendering NPI:    0000000000 (placeholder)
+Date of service:  2026-10-14
+
+Line  Code   Units  Billed    Allowed  Paid   Group-CARC  RARC
+1     72148  1      1250.00   0.00     0.00   CO-50       N130
+      (MRI lumbar spine without contrast)
+Diagnosis on claim: M54.16 (radiculopathy, lumbar region)
+
+Payer message: Service not medically necessary under medical policy EHP-MP-114
+"Advanced Imaging of the Lumbar Spine". See plan documents.

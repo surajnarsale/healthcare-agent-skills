@@ -1,0 +1,319 @@
+{
+  "ruleset": "pmjay-core",
+  "version": "0.1.0",
+  "note": "Every rule names its public source. verified=false means no public NHA/SHA text was found that states the rule; the checker reports it as UNVERIFIED and it must be confirmed with the SHA before acting on it. State SHAs can change document lists and timelines.",
+  "sources": {
+    "CAF": {
+      "title": "Claim Adjudication FAQs (AB PM-JAY), hosted by State Health Agency Uttarakhand; text cites 'NHA guidelines'; PDF dated 2019-12-13",
+      "url": "https://sha.uk.gov.in/ScannedDocs/WebSite/Uploads/CLAIM_ADJ/Claims%20Adjudication%20FAQs.pdf"
+    },
+    "STGFAQ": {
+      "title": "Frequently Asked Questions for Standard Treatment Guidelines, National Health Authority, Version 1.1 (2020)",
+      "url": "https://sha.uk.gov.in/ScannedDocs/WebSite/Uploads/STAND_TREAT/FAQs-for-STG-Approved.pdf"
+    },
+    "PIB-HBP2022": {
+      "title": "PIB, MoHFW, 21 Mar 2023: NHA launched revised HBPs on 6 Apr 2022; HBP 2022 has 1,949 procedures",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1909082"
+    },
+    "LOGIC": {
+      "title": "Internal consistency check (no public rule text found)",
+      "url": ""
+    }
+  },
+  "rules": [
+    {
+      "id": "PKG-001",
+      "check": "package_in_master",
+      "severity": "error",
+      "verified": true,
+      "message": "Package code not found in the loaded package master for this HBP version.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q2 (wrong package must be cancelled and re-raised before discharge); Q37 (package master available in MIS tab)"
+      },
+      "params": {}
+    },
+    {
+      "id": "PKG-002",
+      "check": "hbp_version_match",
+      "severity": "error",
+      "verified": true,
+      "message": "Claim HBP version differs from the package master version.",
+      "source": {
+        "ref": "PIB-HBP2022",
+        "locator": "HBP versions are distinct package lists; which version applies to a state and date is set by the SHA"
+      },
+      "params": {}
+    },
+    {
+      "id": "PKG-003",
+      "check": "no_medical_surgical_mix",
+      "severity": "error",
+      "verified": true,
+      "message": "Medical and surgical packages booked together.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q5: 'Medical and Surgical packages cannot be booked together'; Q28"
+      },
+      "params": {}
+    },
+    {
+      "id": "PKG-004",
+      "check": "single_medical_package",
+      "severity": "error",
+      "verified": true,
+      "message": "More than one medical package booked.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q22: 'Booking of multiple medical packages is not allowed'"
+      },
+      "params": {}
+    },
+    {
+      "id": "PKG-005",
+      "check": "multi_surgical_payout",
+      "severity": "info",
+      "verified": true,
+      "message": "Multiple surgical packages: expect 100%-50%-25% payout by package cost, not full rates.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q23-Q27: rule of 100%-50%-25%"
+      },
+      "params": {}
+    },
+    {
+      "id": "PKG-006",
+      "check": "gender_match",
+      "severity": "error",
+      "verified": true,
+      "message": "Patient gender does not match the package's gender restriction.",
+      "source": {
+        "ref": "STGFAQ",
+        "locator": "Process FAQ 20: TMS warns on package vs age/gender mismatch"
+      },
+      "params": {}
+    },
+    {
+      "id": "PKG-007",
+      "check": "procedure_in_package",
+      "severity": "error",
+      "verified": true,
+      "message": "Procedure code is not listed under the booked package in the loaded master.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q2 (wrong package: cancel and raise a new pre-auth with the right code before discharge); Q56 ('paid only for the surgery performed')"
+      },
+      "params": {}
+    },
+    {
+      "id": "DOC-001",
+      "check": "mandatory_docs",
+      "severity": "error",
+      "verified": true,
+      "params": {
+        "stage": "preauth"
+      },
+      "message": "Mandatory pre-auth document missing for the package.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q15: 'uploading of all mandatory documents for the selected package is compulsory'"
+      }
+    },
+    {
+      "id": "DOC-002",
+      "check": "mandatory_docs",
+      "severity": "error",
+      "verified": true,
+      "params": {
+        "stage": "claim"
+      },
+      "message": "Mandatory claim document missing for the package.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q47: claim 'can be justifiably repudiated' if mandatory documents are not provided; Q57; STGFAQ Process FAQ 15, 18"
+      }
+    },
+    {
+      "id": "DOC-003",
+      "check": "biometric_photo",
+      "severity": "error",
+      "verified": true,
+      "message": "Patient registered without biometric authentication but no patient photograph attached.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q15: 'If the patient is registered without Bio-metric Authorization, patient's photograph is also required'"
+      },
+      "params": {}
+    },
+    {
+      "id": "DOC-004",
+      "check": "implant_barcode",
+      "severity": "warn",
+      "verified": true,
+      "message": "Implant used but no implant barcode/sticker document attached.",
+      "source": {
+        "ref": "STGFAQ",
+        "locator": "Process FAQ 5: 'Barcode for implant is asked only in those cases where implant has been used'"
+      },
+      "params": {}
+    },
+    {
+      "id": "DOC-005",
+      "check": "lama_dama",
+      "severity": "error",
+      "verified": true,
+      "message": "LAMA/DAMA discharge: payout rule and extra documents apply.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q46: surgical before surgery = no payment; after surgery = 75% with daily case sheets, surgical notes, indemnity consent; medical = per-day with daily clinical notes and indemnity consent"
+      },
+      "params": {
+        "surgical_docs": [
+          "daily_case_sheets",
+          "operative_notes",
+          "indemnity_consent"
+        ],
+        "medical_docs": [
+          "daily_clinical_notes",
+          "indemnity_consent"
+        ]
+      }
+    },
+    {
+      "id": "DATE-001",
+      "check": "date_order",
+      "severity": "error",
+      "verified": true,
+      "message": "Dates out of order (admission, procedure, discharge).",
+      "source": {
+        "ref": "LOGIC",
+        "locator": "Discharge cannot precede admission; procedure must fall within the stay"
+      },
+      "params": {}
+    },
+    {
+      "id": "DATE-002",
+      "check": "registration_backdate",
+      "severity": "error",
+      "verified": true,
+      "params": {
+        "max_days": 5,
+        "offline_max_days": 30
+      },
+      "message": "TMS registration back-dated more than the allowed days from admission.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q1: 'register the patient, back dated, up to 5 days maximum' (Q38: up to 30 days for offline TMS via OFFLINE-MEDCO)"
+      }
+    },
+    {
+      "id": "DATE-003",
+      "check": "preauth_before_treatment",
+      "severity": "error",
+      "verified": true,
+      "params": {
+        "emergency_doc_hours": 24
+      },
+      "message": "Pre-auth raised after treatment started (non-emergency), or emergency documents uploaded late.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q13: pre-auth before treatment; emergency telephonic pre-auth with documents 'uploaded within 24 hours'"
+      }
+    },
+    {
+      "id": "LOS-001",
+      "check": "medical_min_stay",
+      "severity": "error",
+      "verified": true,
+      "params": {
+        "min_hours": 24
+      },
+      "message": "Medical package stay shorter than the minimum.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q6: 'Minimum of 24 hours stay is required' for medical packages"
+      }
+    },
+    {
+      "id": "LOS-002",
+      "check": "medical_enhancement",
+      "severity": "error",
+      "verified": true,
+      "params": {
+        "max_days_per_enhancement": 5
+      },
+      "message": "Medical stay exceeds approved days plus enhancements, or an enhancement exceeds the per-request maximum.",
+      "source": {
+        "ref": "CAF",
+        "locator": "Q12: enhancement 'approved maximum up to 5 days at a time'"
+      }
+    },
+    {
+      "id": "LOS-003",
+      "check": "los_outlier",
+      "severity": "warn",
+      "verified": false,
+      "params": {
+        "factor": 2.0
+      },
+      "message": "Length of stay far above the package's typical LOS in the loaded master; expect a query.",
+      "source": {
+        "ref": "LOGIC",
+        "locator": "No public NHA LOS threshold found; typical_los_days must come from the SHA package master"
+      }
+    },
+    {
+      "id": "BEN-001",
+      "check": "beneficiary_id_match",
+      "severity": "error",
+      "verified": false,
+      "message": "Beneficiary ID differs between claim, pre-auth and documents.",
+      "source": {
+        "ref": "LOGIC",
+        "locator": "Consistency check; no public rule text found that lists this as a rejection reason"
+      },
+      "params": {}
+    },
+    {
+      "id": "QRY-001",
+      "check": "query_pending",
+      "severity": "error",
+      "verified": true,
+      "params": {
+        "reject_after_days": 7,
+        "suggested_hours": 24
+      },
+      "message": "Open processing query: respond before the deadline.",
+      "source": {
+        "ref": "STGFAQ",
+        "locator": "Process FAQ 18: if document not submitted in 7 days 'the claim may be rejected'; CAF Q41: suggestive TAT 24 hours"
+      }
+    },
+    {
+      "id": "SUB-001",
+      "check": "claim_submission_window",
+      "severity": "warn",
+      "verified": false,
+      "params": {
+        "max_days_after_discharge": null
+      },
+      "message": "Claim submitted later than the SHA's window after discharge.",
+      "source": {
+        "ref": "LOGIC",
+        "locator": "No public NHA claim-submission window was found; set max_days_after_discharge from your SHA circular or the check is skipped"
+      }
+    },
+    {
+      "id": "PRIV-001",
+      "check": "no_aadhaar",
+      "severity": "error",
+      "verified": true,
+      "message": "Aadhaar-like 12-digit number in the claim file. Remove it and stop: real identifiers must not enter the pre-check.",
+      "source": {
+        "ref": "LOGIC",
+        "locator": "Data minimisation: a pre-check does not need Aadhaar; DPDP Act 2023 duties apply to health data"
+      },
+      "params": {}
+    }
+  ]
+}
